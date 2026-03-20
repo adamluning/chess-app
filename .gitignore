@@ -2,3 +2,4 @@ aws/
 *.zip
 .venv/
 __pycache__/
+README.md
