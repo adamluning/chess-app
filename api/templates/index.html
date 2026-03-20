@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chess vs engine</title>
+</head>
+<body>
+    <h1>Play vs Stockfish</h1>
+
+    <input type="text" id="moveInput" placeholder="Enter move" onkeydown="handleKey(event)"/>
+    <button type="button" onclick="sendMove()">Submit</button>
+
+    <p><strong>Engine move:</strong> <span id="engineMove"></span></p>
+
+    <p><span id="gameOver"></span></p>
+    
+    <img id="board" src="/board" width="400" />
+    <p><strong>FEN:</strong> <span id="fen"></span></p>
+
+    <button type="button" onclick="resetGame()">Reset game</button>
+
+    ><script>
+        function handleKey(event) {
+            if (event.key == "Enter") {
+                sendMove();
+            }
+        }
+
+        async function sendMove() {
+            const move = document.getElementById("moveInput").value;
+
+            const response = await fetch("/move", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify( {move: move} )
+            });
+
+            const data = await response.json();
+            
+            if (!response.ok) {
+                alert(data.detail || "Error submitting move");
+                return;
+            }
+
+            document.getElementById("engineMove").innerText = data.engine_move || "(game over)";
+            document.getElementById("fen").innerText = data.fen;
+
+            document.getElementById("moveInput").value = "";
+            document.getElementById("board").src = "/board?" + new Date().getTime();
+
+            if (data.is_game_over) {
+                document.getElementById("gameOver").innerText = "Game over";
+            }
+        }
+
+        async function resetGame() {
+            const response = await fetch("/reset", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify()
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert(data.detail || "Error");
+                return;
+            }
+
+            document.getElementById("moveInput").value = "";
+
+            document.getElementById("engineMove").innerText = "";
+            document.getElementById("gameOver").innerText = "";
+
+            document.getElementById("board").src = "/board?" + new Date().getTime();
+            document.getElementById("fen").innerText = "";
+        }
+    </script>
+</body>
+
+
+
+</html>

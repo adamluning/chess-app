@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-chess
+jinja2
+requests
+redis>=5.0

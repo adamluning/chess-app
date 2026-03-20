@@ -1,0 +1,4 @@
+aws/
+*.zip
+.venv/
+__pycache__/

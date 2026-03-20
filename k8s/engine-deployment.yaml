@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chess-engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chess-engine
+  template:
+    metadata:
+      labels:
+        app: chess-engine
+    spec:
+      containers:
+      - name: engine
+        image: 376142074018.dkr.ecr.us-east-1.amazonaws.com/chess-engine:latest
+        ports:
+        - containerPort: 9000
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "300m"
+            memory: "256Mi"
